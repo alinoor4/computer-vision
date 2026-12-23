@@ -4,7 +4,8 @@ Jupyter notebooks for the labs of my *Introduction to Computer Vision* course. T
 go from CNN transfer learning on skin-lesion images, through classical filtering and
 edge detection, to hand-crafted features (HOG, SIFT), genetic-algorithm feature
 selection, a closer look inside a CNN (kernels, activations, pooling, parameter counts),
-and a CNN vs Vision Transformer comparison.
+a CNN vs Vision Transformer comparison, and ulcer detection with classical, CNN and
+Transformer detectors.
 
 ## Notebooks
 
@@ -19,6 +20,7 @@ and a CNN vs Vision Transformer comparison.
 | 07 | [`Lab_07_GA_HOG_PneumoniaMNIST.ipynb`](lab07/Lab_07_GA_HOG_PneumoniaMNIST.ipynb) | Does genetic-algorithm feature selection on HOG features beat a plain HOG + RBF-SVM baseline, with fewer features? | [PneumoniaMNIST](https://medmnist.com/) |
 | 12 | [`CNN_Visualization_and_Critical_Analysis.ipynb`](lab12/CNN_Visualization_and_Critical_Analysis.ipynb) | CNN feature visualization and critical analysis: five hand-written 3×3 kernels (horizontal/vertical Sobel, sharpen, Gaussian, emboss) pushed through raw convolution → ReLU → max/average pooling on an architectural photo; a hand-counted parameter audit of two lightweight CNNs (3×3 kernels + max pooling vs 5×5 kernels + average pooling) checked against PyTorch; and written answers to the viva questions | Figure 2 from the assignment PDF (a synthetic facade image is used if the PDF is not next to the notebook) |
 | 13 | [`Lab_13_ViT_vs_CNN.ipynb`](lab13/Lab_13_ViT_vs_CNN.ipynb) | Inductive bias of a Vision Transformer vs a CNN: a small CNN (23.8k params) and a Mini-ViT (29.3k params) trained from scratch with an identical setup, then tested on original and 4×4 patch-shuffled images. Both reach ~68% on clean images; shuffling costs the CNN 11.6 points but the ViT only 4.4 | 4-class [CIFAR-10](https://www.cs.toronto.edu/~kriz/cifar.html) subset (2,000 train / 500 test), downloaded by torchvision |
+| 14 | [`Lab_14_Ulcer_Detection.ipynb`](lab14/Lab_14_Ulcer_Detection.ipynb) | Ulcer detection in capsule-endoscopy frames with three detectors on one split: a sliding-window HOG+LBP+colour SVM with hard-negative mining, YOLO11s and RT-DETR-L, plus a worked IoU/GIoU/NMS example, failure analysis and written answers. Test mAP@0.50: YOLO11s 0.600, RT-DETR-L 0.532, classical 0.022 | [SEE-AI capsule endoscopy](https://www.kaggle.com/datasets/capsuleyolo/kyucapsule) (CC BY 4.0), erosion/ulcer class only |
 
 Most notebooks keep their saved outputs, so the results are visible on GitHub without
 re-running anything. Labs 06 and 07 were saved without outputs and need to be run to see
@@ -52,6 +54,8 @@ The datasets are **not** included in this repository:
 - Lab 12 is tiny (a single image and a ~700-parameter CNN) and needs no GPU. Put the
   assignment PDF next to the notebook to use the original figure; it is not included here.
 - Lab 13 downloads CIFAR-10 through `torchvision` and runs on CPU (a GPU only speeds it up).
+- Lab 14 needs a GPU. It downloads SEE-AI with `kagglehub`, and the saved run took about
+  4 hours on a Kaggle T4.
 
 Lab 02 and Lab 03 reuse the data settings of the earlier labs, so their results are
 directly comparable.
