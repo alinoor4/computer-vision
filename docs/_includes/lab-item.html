@@ -1,0 +1,4 @@
+<li><a href="{{ lab.url | relative_url }}">
+{% if lab.thumb %}<img src="{{ '/assets/img/thumbs/' | append: lab.thumb | relative_url }}" width="484" height="320" alt="" loading="lazy">{% else %}<span class="noimg">No saved results</span>{% endif %}
+<span class="txt"><span class="num">Lab {{ lab.num }}</span><strong>{{ lab.title }}</strong><span class="find">{{ lab.finding }}</span></span>
+</a></li>

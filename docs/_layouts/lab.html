@@ -1,0 +1,22 @@
+---
+layout: default
+---
+<article class="wrap lab">
+  <header class="lab-head">
+    <p class="num">Lab {{ page.num }}</p>
+    <h1>{{ page.title }}</h1>
+    <p class="lede">{{ page.question }}</p>
+    <div class="actions">
+      <a class="btn primary" href="{{ site.repo }}/blob/main/{{ page.notebook }}">Open the notebook</a>
+      {% if page.kaggle %}<span class="hint">Written for Kaggle with a T4 GPU</span>{% else %}<a class="btn" href="https://colab.research.google.com/github/alinoor4/computer-vision/blob/main/{{ page.notebook }}">Run in Colab</a>{% endif %}
+    </div>
+    <p class="data">Data: {{ page.data }}</p>
+  </header>
+  <div class="prose">
+{{ content }}
+  </div>
+</article>
+<nav class="wrap pager" aria-label="Other labs">
+  {% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><span>Previous</span>Lab {{ page.previous.num }}: {{ page.previous.title }}</a>{% else %}<i></i>{% endif %}
+  {% if page.next %}<a class="next" href="{{ page.next.url | relative_url }}"><span>Next</span>Lab {{ page.next.num }}: {{ page.next.title }}</a>{% endif %}
+</nav>

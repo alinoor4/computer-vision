@@ -1,0 +1,114 @@
+---
+layout: default
+---
+<section class="wrap hero">
+  <div class="intro">
+    <h1>Computer Vision Experiments</h1>
+    <p class="lede">Ten course labs that go from edge filters to vision transformers, mostly on medical images. Each one asks a question, runs the experiment, and shows where the model breaks.</p>
+    <div class="actions"><a class="btn primary" href="#labs">Browse the labs</a><a class="btn" href="{{ site.repo }}">Code on GitHub</a></div>
+  </div>
+
+  <div class="viewer" id="viewer">
+    <div class="stage">
+      <img class="under" src="{{ '/assets/img/filters/melanoma-none.webp' | relative_url }}" width="203" height="202" alt="Skin lesion, original image">
+      <img class="over" src="{{ '/assets/img/filters/melanoma-sobel.webp' | relative_url }}" width="203" height="202" alt="The same lesion after the selected filter">
+      <span class="tag l">Original</span><span class="tag r" data-tag>Sobel</span>
+      <span class="bar" aria-hidden="true"></span>
+      <input type="range" min="0" max="100" value="50" aria-label="Compare the original image with the filtered one">
+    </div>
+    <div class="panel">
+      <p class="q">Does filtering an image first help a pretrained network?</p>
+      <div class="chips" role="group" aria-label="Filter">
+        <button type="button" data-f="average" aria-pressed="false">Average</button>
+        <button type="button" data-f="gaussian" aria-pressed="false">Gaussian</button>
+        <button type="button" data-f="median" aria-pressed="false">Median</button>
+        <button type="button" data-f="sharpen" aria-pressed="false">Sharpen</button>
+        <button type="button" data-f="sobel" aria-pressed="true">Sobel</button>
+      </div>
+      <div class="chart scores" aria-live="polite">
+        <p class="key"><span><i class="ring"></i>No filter</span><span><i class="dot"></i>With filter</span><span class="unit">Macro-F1, %</span></p>
+        <div class="row" data-m="EfficientNet-B0" style="--a:57.4;--b:43.4"><b>EfficientNet-B0</b><span class="track"><i class="link"></i><i class="ring"></i><i class="dot"></i></span><output>43.4 <small>−14.0</small></output></div>
+        <div class="row" data-m="ResNet18" style="--a:53.2;--b:41.0"><b>ResNet18</b><span class="track"><i class="link"></i><i class="ring"></i><i class="dot"></i></span><output>41.0 <small>−12.2</small></output></div>
+        <div class="row" data-m="ResNet50" style="--a:55.5;--b:39.3"><b>ResNet50</b><span class="track"><i class="link"></i><i class="ring"></i><i class="dot"></i></span><output>39.3 <small>−16.2</small></output></div>
+        <div class="axis" aria-hidden="true"><span>35</span><span>50</span><span>65</span></div>
+      </div>
+      <div class="lesions" role="group" aria-label="Example image">
+        {% assign ls = "melanoma,keratosis,carcinoma,actinic" | split: "," %}{% for l in ls %}<button type="button" data-l="{{ l }}" aria-pressed="{% if l == 'melanoma' %}true{% else %}false{% endif %}"><img src="{{ '/assets/img/filters/' | append: l | append: '-none.webp' | relative_url }}" width="203" height="202" alt="Example {{ forloop.index }}"></button>{% endfor %}
+        <a href="{{ '/labs/02/' | relative_url }}">See all 18 runs in Lab 02</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap breaks" id="breaks">
+  <h2>What breaks the models</h2>
+  <p class="sub">Three results that change once the conditions get harder. Every chart runs from 0 to 100.</p>
+
+  <div class="finding">
+    <div><h3>Unseen X-rays</h3>
+    <p>A genetic algorithm picked chest X-ray features that scored 1.8 points higher on validation. On the test set the gain was zero, and both models called 105 of 234 normal X-rays pneumonia.</p>
+    <a href="{{ '/labs/07/' | relative_url }}">Lab 07: genetic feature selection</a></div>
+    <div class="chart"><p class="key"><span><i class="ring"></i>Validation</span><span><i class="dot"></i>Test</span><span class="unit">Macro-F1, %</span></p>
+      <div class="row" style="--a:96.2;--b:79.3"><b>All features</b><span class="track"><i class="link"></i><i class="ring"></i><i class="dot"></i></span><output>96.2 → 79.3</output></div>
+      <div class="row" style="--a:98.0;--b:79.3"><b>Genetic pick</b><span class="track"><i class="link"></i><i class="ring"></i><i class="dot"></i></span><output>98.0 → 79.3</output></div>
+      <div class="axis" aria-hidden="true"><span>0</span><span>50</span><span>100</span></div></div>
+  </div>
+
+  <div class="finding">
+    <div><h3>Crowded lesions</h3>
+    <p>Three detectors searched capsule-endoscopy frames for ulcers. All of them find fewer when ulcers touch or nearly touch each other, and even the best ones miss almost half overall.</p>
+    <a href="{{ '/labs/14/' | relative_url }}">Lab 14: ulcer detection</a></div>
+    <div class="chart"><p class="key"><span><i class="ring"></i>All ulcers</span><span><i class="dot"></i>Clustered ulcers</span><span class="unit">Found, %</span></p>
+      <div class="row" style="--a:53.9;--b:33.3"><b>YOLO11s</b><span class="track"><i class="link"></i><i class="ring"></i><i class="dot"></i></span><output>53.9 → 33.3</output></div>
+      <div class="row" style="--a:52.4;--b:38.6"><b>RT-DETR-L</b><span class="track"><i class="link"></i><i class="ring"></i><i class="dot"></i></span><output>52.4 → 38.6</output></div>
+      <div class="row" style="--a:25.8;--b:21.2"><b>Sliding SVM</b><span class="track"><i class="link"></i><i class="ring"></i><i class="dot"></i></span><output>25.8 → 21.2</output></div>
+      <div class="axis" aria-hidden="true"><span>0</span><span>50</span><span>100</span></div></div>
+  </div>
+
+  <div class="finding">
+    <div><h3>Scrambled layout</h3>
+    <p>A small CNN and a small vision transformer tie on normal photos. Cut the photos into 16 blocks and shuffle them, and the CNN loses 11.6 points against 4.4 for the transformer.</p>
+    <a href="{{ '/labs/13/' | relative_url }}">Lab 13: ViT vs CNN</a></div>
+    <div class="chart"><p class="key"><span><i class="ring"></i>Normal photos</span><span><i class="dot"></i>Shuffled photos</span><span class="unit">Accuracy, %</span></p>
+      <div class="row" style="--a:68.6;--b:57.0"><b>CNN</b><span class="track"><i class="link"></i><i class="ring"></i><i class="dot"></i></span><output>68.6 → 57.0</output></div>
+      <div class="row" style="--a:68.4;--b:64.0"><b>Mini-ViT</b><span class="track"><i class="link"></i><i class="ring"></i><i class="dot"></i></span><output>68.4 → 64.0</output></div>
+      <div class="axis" aria-hidden="true"><span>0</span><span>50</span><span>100</span></div></div>
+  </div>
+  <p class="note">Most results are single runs with one seed on small test sets, so treat gaps of a few points as ties.</p>
+</section>
+
+<section class="wrap" id="labs">
+  <h2>The labs</h2>
+  {% assign groups = "Filters and edges|Hand-made features|Learned features" | split: "|" %}
+  {% for g in groups %}
+  <h3 class="group">{{ g }}</h3>
+  <ul class="labs">{% for lab in site.labs %}{% if lab.group == g %}{% include lab-item.html %}{% endif %}{% endfor %}</ul>
+  {% endfor %}
+  <p class="note">Lab 08 was the mid-term exam, and there are no notebooks for Labs 09 to 11.</p>
+</section>
+
+<section class="wrap run" id="run">
+  <h2>Run it yourself</h2>
+  <div class="cols">
+    <div>
+      <h3>In the browser</h3>
+      <p>Open any lab and choose <strong>Run in Colab</strong>. Pick a T4 GPU for Labs 01, 02, 03 and 07, then <em>Runtime → Run all</em>.</p>
+      <p>Lab 14 is made for Kaggle: choose a T4 GPU, turn the internet on, then <em>Save &amp; Run All</em>. It takes about four hours.</p>
+    </div>
+    <div>
+      <h3>On your computer</h3>
+      <div class="code"><button type="button" data-copy>Copy</button><pre><code>git clone https://github.com/alinoor4/computer-vision.git
+cd computer-vision
+pip install numpy scipy pandas matplotlib seaborn pillow \
+  scikit-learn scikit-image opencv-python joblib psutil \
+  xgboost torch torchvision thop kagglehub python-docx \
+  jupyterlab
+jupyter lab</code></pre></div>
+    </div>
+    <div>
+      <h3>Data</h3>
+      <p>No datasets are stored in the repository. The notebooks download them, and Kaggle may ask you to sign in.</p>
+      <p>Two exceptions: Lab 06 needs your own landmark photos, and Lab 12 uses a synthetic image unless the assignment PDF is next to it.</p>
+    </div>
+  </div>
+</section>

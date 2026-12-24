@@ -1,0 +1,14 @@
+title: Computer Vision Experiments
+description: Ten course labs, from edge filters to vision transformers, with results and the ways each model breaks.
+author: Ali Noor
+url: https://alinoor4.github.io
+baseurl: /computer-vision
+repo: https://github.com/alinoor4/computer-vision
+# To add a lab: copy a file in _labs/, change the settings at the top, and push.
+collections:
+  labs:
+    output: true
+    permalink: /labs/:name/
+defaults:
+  - scope: { path: "", type: labs }
+    values: { layout: lab }
