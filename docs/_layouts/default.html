@@ -18,10 +18,10 @@
 <body>
 <a class="skip" href="#main" target="_self">Skip to content</a>
 <header class="top wrap">
-  <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+  <a class="brand" href="{{ '/' | relative_url }}" target="_self">{{ site.title }}</a>
   <nav aria-label="Main">
-    <a href="{{ '/' | relative_url }}#labs"{% if page.url == '/' %} target="_self"{% endif %}>Labs</a>
-    <a href="{{ '/' | relative_url }}#run"{% if page.url == '/' %} target="_self"{% endif %}>Run it</a>
+    <a href="{{ '/' | relative_url }}#labs" target="_self">Labs</a>
+    <a href="{{ '/' | relative_url }}#run" target="_self">Run it</a>
     <a href="{{ site.repo }}">GitHub</a>
   </nav>
 </header>
