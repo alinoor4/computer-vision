@@ -17,6 +17,6 @@ layout: default
   </div>
 </article>
 <nav class="wrap pager" aria-label="Other labs">
-  {% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><span>Previous</span>Lab {{ page.previous.num }}: {{ page.previous.title }}</a>{% else %}<i></i>{% endif %}
-  {% if page.next %}<a class="next" href="{{ page.next.url | relative_url }}"><span>Next</span>Lab {{ page.next.num }}: {{ page.next.title }}</a>{% endif %}
+  {% if page.previous %}<a href="{{ page.previous.url | relative_url }}" target="_self"><span>Previous</span>Lab {{ page.previous.num }}: {{ page.previous.title }}</a>{% else %}<i></i>{% endif %}
+  {% if page.next %}<a class="next" href="{{ page.next.url | relative_url }}" target="_self"><span>Next</span>Lab {{ page.next.num }}: {{ page.next.title }}</a>{% endif %}
 </nav>
