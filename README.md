@@ -12,7 +12,7 @@ transformers, mostly on medical images.
 | [03](lab03) | Edge maps as classifier input | About 25 points worse than raw photos |
 | [04](lab04) | Lesion outlines with Canny | Closed on 5 of 5 hand-picked images |
 | [05](lab05) | Steel defects with HOG | 88% on 6 defect types |
-| [06](lab06) | Landmark matching with SIFT | No saved results yet |
+| [06](lab06) | Landmark matching with SIFT | 30 of 30 test photos right, but 1 of 4 harder ones |
 | [07](lab07) | Genetic feature selection on X-rays | +1.8 points on validation, 0 on test |
 | [12](lab12) | Inside a convolution layer | Hand-counted parameters match PyTorch |
 | [13](lab13) | Vision transformer vs CNN | Tied, until the image is shuffled |
