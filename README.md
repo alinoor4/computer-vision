@@ -3,7 +3,7 @@
 Ten labs from my *Introduction to Computer Vision* course, from edge filters to vision
 transformers, mostly on medical images.
 
-**Full write-up with figures and results: [alinoor4.github.io/computer-vision](https://alinoor4.github.io/computer-vision/)**
+<strong>Full write-up with figures and results: <a href="https://alinoor4.github.io/computer-vision/" target="_blank" rel="noopener noreferrer">alinoor4.github.io/computer-vision</a></strong>
 
 | Lab | Topic | Result |
 |---|---|---|
