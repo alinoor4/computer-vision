@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<base target="_blank">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
 <meta name="description" content="{{ page.finding | default: site.description | strip_html | escape }}">
@@ -15,7 +16,7 @@
 <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main" target="_self">Skip to content</a>
 <header class="top wrap">
   <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
   <nav aria-label="Main">
