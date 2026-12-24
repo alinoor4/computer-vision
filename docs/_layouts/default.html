@@ -20,8 +20,8 @@
 <header class="top wrap">
   <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
   <nav aria-label="Main">
-    <a href="{{ '/' | relative_url }}#labs">Labs</a>
-    <a href="{{ '/' | relative_url }}#run">Run it</a>
+    <a href="{{ '/' | relative_url }}#labs"{% if page.url == '/' %} target="_self"{% endif %}>Labs</a>
+    <a href="{{ '/' | relative_url }}#run"{% if page.url == '/' %} target="_self"{% endif %}>Run it</a>
     <a href="{{ site.repo }}">GitHub</a>
   </nav>
 </header>
